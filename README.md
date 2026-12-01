@@ -1,4 +1,4 @@
-# Sistema Conectado + Build — RotaLivre
+# Sistema Conectado + Build: RotaLivre
 
 ## Contexto
 
@@ -33,7 +33,7 @@ rotalivre/
 └── README.md
 ```
 
-## Desafio 1 — Cliente HTTP
+## Desafio 1: Cliente HTTP
 
 Implemente `ClienteHttp.getJson` utilizando `java.net.http.HttpClient` e requisições GET. Aplique timeout de até 5 segundos por requisição, verifique o código de status antes de processar o corpo e utilize `Json.parse` e `Json.obj` para interpretar a resposta. Não utilize valores fixos nem faça as consultas externas diretamente no navegador.
 
@@ -42,7 +42,7 @@ Implemente `ClienteHttp.getJson` utilizando `java.net.http.HttpClient` e requisi
 - Falha de rede, status não 2xx ou JSON inválido: lançar `ApiException` com status 502.
 - Preserve a interrupção da thread se capturar `InterruptedException`.
 
-## Desafio 2 — Busca de cidades
+## Desafio 2: Busca de cidades
 
 Implemente `ClimaService.buscar`. Consulte a [API de geocodificação Open-Meteo](https://open-meteo.com/en/docs/geocoding-api):
 
@@ -62,7 +62,7 @@ Exemplo ilustrativo de resposta local (não corresponde a uma consulta ao vivo):
 
 A interface já exibe as opções e permite selecionar a cidade desejada, inclusive quando existem nomes semelhantes.
 
-## Desafio 3 — Previsão e regras de negócio
+## Desafio 3: Previsão e regras de negócio
 
 Implemente `ClimaService.previsao`. Consulte a [API de previsão Open-Meteo](https://open-meteo.com/en/docs) usando a variável `clima` como base, a latitude e a longitude da cidade escolhida e os seguintes parâmetros:
 
@@ -110,7 +110,7 @@ Use a probabilidade máxima de chuva (%) e a velocidade máxima do vento (km/h),
 
 Essas regras são didáticas, não constituem alerta de segurança ou garantia de condições de viagem. Se dados obrigatórios estiverem ausentes, nulos ou inválidos, retorne HTTP 502, sem inventar valores.
 
-## Desafio 4 — Integração com a interface
+## Desafio 4: Integração com a interface
 
 Complete a função `render` em `web/app.js`:
 
@@ -119,7 +119,7 @@ Complete a função `render` em `web/app.js`:
 - Preserve os estados de carregamento, ausência de resultados e erro que já existem. Ao mudar de cidade, não misture resultados de consultas anteriores.
 - Utilize `textContent` e elementos criados pelo DOM para apresentar dados externos. Não é obrigatório alterar o design.
 
-## Desafio 5 — Funciona na Minha Máquina!
+## Desafio 5: Funciona na Minha Máquina!
 
 Complete `gerar_jar.bat` (ou `gerar_jar.sh` se estiver utilizando Linux/macOS). O script deve compilar as classes Java com UTF-8 e compatibilidade Java 17, copiar `web/` para `build/classes/web/` e utilizar a ferramenta `jar` do JDK para gerar **`dist/rotalivre.jar`** com `rotalivre.App` como classe principal. O JAR precisa incluir todos os recursos da interface. O servidor fornecido lê recursos pelo classpath, por isso não depende da pasta `web` externa durante a execução do JAR.
 
